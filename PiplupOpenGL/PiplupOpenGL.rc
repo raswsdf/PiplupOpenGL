@@ -1,0 +1,3 @@
+#include "resource.h"
+
+IDB_PIPLUP_FACE BITMAP "piplup_face.bmp"
