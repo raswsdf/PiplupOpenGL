@@ -57,9 +57,10 @@
     <Image Include="..\..\..\Users\ey\Downloads\piplup_face_600x600_24bit_no_margin\piplup_face.bmp">
       <Filter>리소스 파일</Filter>
     </Image>
+    <Image Include="..\0601.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\README.md" />
     <None Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\.gitignore" />
+    <None Include="..\README.md" />
   </ItemGroup>
 </Project>

@@ -165,10 +165,11 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="..\..\..\Users\ey\Downloads\piplup_face_600x600_24bit_no_margin\piplup_face.bmp" />
+    <Image Include="..\0601.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\.gitignore" />
-    <None Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\README.md" />
+    <None Include="..\README.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
