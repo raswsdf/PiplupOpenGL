@@ -18,16 +18,16 @@
     <ClCompile Include="main.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\App.cpp">
+    <ClCompile Include="App.cpp" />
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Geometry.cpp">
+    <ClCompile Include="Geometry.cpp" />
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\PiplupModel.cpp">
+    <ClCompile Include="PiplupModel.cpp" />
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Texture.cpp">
+    <ClCompile Include="Texture.cpp" />
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
@@ -35,16 +35,16 @@
     <ClInclude Include="resource.h">
       <Filter>리소스 파일</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Geometry.h">
+    <ClInclude Include="Geometry.h" />
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\App.h">
+    <ClInclude Include="App.h" />
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\PiplupModel.h">
+    <ClInclude Include="PiplupModel.h" />
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Texture.h">
+    <ClInclude Include="Texture.h" />
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>
@@ -54,13 +54,12 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\Users\ey\Downloads\piplup_face_600x600_24bit_no_margin\piplup_face.bmp">
+    <Image Include="piplup_face.bmp">
       <Filter>리소스 파일</Filter>
     </Image>
     <Image Include="..\0601.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\.gitignore" />
     <None Include="..\README.md" />
   </ItemGroup>
 </Project>

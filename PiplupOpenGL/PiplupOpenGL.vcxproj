@@ -147,28 +147,27 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\App.cpp" />
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Geometry.cpp" />
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\PiplupModel.cpp" />
-    <ClCompile Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Texture.cpp" />
-    <ClCompile Include="main.cpp" />
+      <ClCompile Include="App.cpp" />
+      <ClCompile Include="Geometry.cpp" />
+      <ClCompile Include="PiplupModel.cpp" />
+      <ClCompile Include="Texture.cpp" />
+      <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\App.h" />
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Geometry.h" />
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\PiplupModel.h" />
-    <ClInclude Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\Texture.h" />
-    <ClInclude Include="resource.h" />
+      <ClInclude Include="App.h" />
+      <ClInclude Include="Geometry.h" />
+      <ClInclude Include="PiplupModel.h" />
+      <ClInclude Include="Texture.h" />
+      <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PiplupOpenGL.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\Users\ey\Downloads\piplup_face_600x600_24bit_no_margin\piplup_face.bmp" />
+    <Image Include="piplup_face.bmp" />
     <Image Include="..\0601.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\Users\ey\Downloads\PiplupOpenGL_refactor\PiplupOpenGL_refactor\.gitignore" />
     <None Include="..\README.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
