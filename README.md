@@ -64,14 +64,6 @@ PiplupOpenGL/
 | `PiplupOpenGL.vcxproj`              | Visual Studio 프로젝트 설정                     |
 | `PiplupOpenGL.vcxproj.filters`      | Visual Studio 솔루션 탐색기 파일 분류               |
 
-## 실행 방법
-
-1. Visual Studio 2022에서 `PiplupOpenGL.sln`을 연다.
-2. 빌드 구성을 `Debug`, 플랫폼을 `x64`로 설정한다.
-3. freeglut include/lib 경로와 `freeglut.lib` 연결 설정을 확인한다.
-4. `빌드 → 솔루션 다시 빌드`를 실행한다.
-5. `F5` 또는 `Ctrl + F5`로 실행한다.
-
 ## 조작법
 
 | 조작            | 기능       |
@@ -81,18 +73,6 @@ PiplupOpenGL/
 | `Z` / `z`     | Zoom-out |
 | `ESC`         | 프로그램 종료  |
 
-## freeglut 설정 참고
-
-현재 프로젝트는 `#include <freeglut.h>`를 사용합니다.
-
-Visual Studio 프로젝트 설정에는 다음 항목이 필요합니다.
-
-| 설정 항목      | 내용                                          |
-| ---------- | ------------------------------------------- |
-| 포함 디렉터리    | `C:\freeglut\include\GL`                    |
-| 라이브러리 디렉터리 | `C:\freeglut\lib\x64`                       |
-| 추가 종속성     | `freeglut.lib`, `opengl32.lib`, `glu32.lib` |
-| DLL        | x64용 `freeglut.dll` 필요                      |
 
 ## 텍스처 리소스
 
