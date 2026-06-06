@@ -113,5 +113,3 @@ PiplupOpenGL/
 * 꼬일까봐 `.vs`, `x64`, `Debug`, `Release`, `.git` 같은 빌드/환경 파일은 제외하고 올림
 * 
 * 현재 텍스처 로딩 방식은 Windows 리소스 기반
-
-![Piplup 실행 화면](./0601.png)

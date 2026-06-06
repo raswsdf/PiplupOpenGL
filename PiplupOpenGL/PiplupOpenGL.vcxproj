@@ -147,25 +147,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-      <ClCompile Include="App.cpp" />
-      <ClCompile Include="Geometry.cpp" />
-      <ClCompile Include="PiplupModel.cpp" />
-      <ClCompile Include="Texture.cpp" />
-      <ClCompile Include="main.cpp" />
+    <ClCompile Include="App.cpp" />
+    <ClCompile Include="Geometry.cpp" />
+    <ClCompile Include="PiplupModel.cpp" />
+    <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
-      <ClInclude Include="App.h" />
-      <ClInclude Include="Geometry.h" />
-      <ClInclude Include="PiplupModel.h" />
-      <ClInclude Include="Texture.h" />
-      <ClInclude Include="resource.h" />
+    <ClInclude Include="App.h" />
+    <ClInclude Include="Geometry.h" />
+    <ClInclude Include="PiplupModel.h" />
+    <ClInclude Include="Texture.h" />
+    <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PiplupOpenGL.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="piplup_face.bmp" />
-    <Image Include="..\0601.png" />
+    <Image Include="piplup_head_wrap.bmp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\README.md" />
