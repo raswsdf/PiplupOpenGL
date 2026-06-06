@@ -11,7 +11,7 @@ namespace {
     constexpr float kHeadRadiusZ = 0.78f;
 
     constexpr float kBodyCenterY = -0.58f;
-    constexpr float kBodyRadiusX = 0.64f; 
+    constexpr float kBodyRadiusX = 0.60f; 
     constexpr float kBodyRadiusY = 0.70f;
     constexpr float kBodyRadiusZ = 0.62f;
 
@@ -25,7 +25,7 @@ namespace {
     }
 
     void drawHead() {
-        glColor3f(0.03f, 0.42f, 0.78f);
+        glColor3f(0.1686f, 0.3882f, 0.7137f);
 
         glPushMatrix();
         glTranslatef(0.0f, kHeadCenterY, 0.0f);
@@ -125,17 +125,16 @@ namespace {
         drawEllipsoid(0.135f, 0.085f, 0.130f);
         glPopMatrix();
 
-        glColor3f(0.93f, 0.60f, 0.04f);
+        glColor3f(0.98f, 0.78f, 0.10f);
         glPushMatrix();
         glTranslatef(0.0f, 0.378f, 0.838f);
-        drawEllipsoid(0.125f, 0.055f, 0.092f);
+        drawEllipsoid(0.125f, 0.070f, 0.120f);
         glPopMatrix();
     }
 
     void drawCollar() {
-        // ** 여기를 수정해야 함
         // 망토 
-        glColor3f(0.03f, 0.31f, 0.63f);
+        glColor3f(0.1686f, 0.3882f, 0.7137f);
 
         glPushMatrix();
         glTranslatef(-0.29f, -0.12f, 0.545f);
@@ -153,6 +152,13 @@ namespace {
         glTranslatef(0.0f, -0.18f, 0.570f);
         drawEllipsoid(0.22f, 0.120f, 0.070f);
         glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.0f, -0.25f, -0.45f);
+        glRotatef(55.0f, 1.0f, 0.0f, 0.0f);
+        drawEllipsoid(0.60f, 0.80f, 0.25f);
+        glPopMatrix();
+     
     }
 
     void drawChestOvals() {
@@ -173,9 +179,10 @@ namespace {
         glColor3f(0.50f, 0.84f, 0.92f);
 
         glPushMatrix();
-        glTranslatef(0.50f * side, -0.48f, 0.08f);
+        glTranslatef(0.58f * side, -0.42f, -0.05f);
         glRotatef(40.0f * side, 0.0f, 0.0f, 1.0f);
-        glRotatef(18.0f * side, 0.4f, 1.0f, 0.0f);
+        glRotatef(1.0f * side, 0.0f, 0.0f, 0.0f);
+       
 
         drawEllipsoid(0.12f, 0.48f, 0.28f);
         glPopMatrix();
@@ -203,14 +210,22 @@ namespace {
     }
 
     void drawTail() {
-        // ** 여기를 수정해야 함
-        // 망토 + 꼬리 모양
-        glColor3f(0.03f, 0.31f, 0.63f);
-
+        glColor3f(0.1686f, 0.3882f, 0.7137f);
         glPushMatrix();
-        glTranslatef(0.0f, -0.68f, -0.52f);
-        glRotatef(-18.0f, 1.0f, 0.0f, 0.0f);
-        drawEllipsoid(0.15f, 0.20f, 0.08f);
+        glTranslatef(-0.10f, -0.48f, -1.10f);
+        glRotatef(10.0f, 0.0f, 1.0f, 0.0f);
+        glRotatef(55.0f, 1.0f, 0.0f, 0.0f);
+        glRotatef(10.0f, 0.0f, 0.0f, 1.0f);
+        drawEllipsoid(0.13f, 0.15f, 0.30f);
+        glPopMatrix();
+
+        //// 오른쪽 튀어나오는 부분
+        glPushMatrix();
+        glTranslatef(0.10f, -0.48f, -1.10f);
+        glRotatef(10.0f, 0.0f, -1.0f, 0.0f);
+        glRotatef(55.0f, 1.0f, 0.0f, 0.0f);
+        glRotatef(10.0f, 0.0f, 0.0f, 1.0f);
+        drawEllipsoid(0.13f, 0.15f, 0.30f);
         glPopMatrix();
     }
 }
