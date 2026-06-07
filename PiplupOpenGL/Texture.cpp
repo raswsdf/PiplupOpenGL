@@ -57,9 +57,17 @@ GLuint loadTextureFromBitmapResource(int resourceId) {
             const int srcIndex = srcY * sourceStride + x * bytesPerPixel;
             const int dstIndex = (y * width + x) * 3;
 
-            rgb[dstIndex + 0] = source[srcIndex + 2];
-            rgb[dstIndex + 1] = source[srcIndex + 1];
-            rgb[dstIndex + 2] = source[srcIndex + 0];
+            // 양쪽 끝 5픽셀 파란색으로 덮기
+            if (x < 20 || x >= width - 20) {
+                rgb[dstIndex + 0] = 36;   // R
+                rgb[dstIndex + 1] = 113;  // G
+                rgb[dstIndex + 2] = 213;  // B
+            }
+            else {
+                rgb[dstIndex + 0] = source[srcIndex + 2];
+                rgb[dstIndex + 1] = source[srcIndex + 1];
+                rgb[dstIndex + 2] = source[srcIndex + 0];
+            }
         }
     }
 

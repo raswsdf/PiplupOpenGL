@@ -10,7 +10,7 @@ namespace {
 
     constexpr float kBodyCenterY = -0.58f;
     constexpr float kBodyRadiusX = 0.60f; 
-    constexpr float kBodyRadiusY = 0.70f;
+    constexpr float kBodyRadiusY = 0.67f;
     constexpr float kBodyRadiusZ = 0.62f;
 
     void drawBody() { // 몸통
@@ -83,24 +83,24 @@ namespace {
 
     void drawCollar() {
         // 망토 
-        glColor3f(0.094f, 0.404f, 0.780f);
+        glColor3f(0.141f, 0.443f, 0.835f);
 
         glPushMatrix();
-        glTranslatef(-0.29f, -0.12f, 0.545f);
-        glRotatef(13.0f, 0.0f, 0.0f, 1.0f);
-        drawEllipsoid(0.31f, 0.135f, 0.075f);
+        glTranslatef(-0.23f, -0.23f, 0.30f);
+        glRotatef(-60.0f, 1.0f, 0.0f, 0.0f);
+        glRotatef(-15.0f, 0.0f, 0.0f, 1.0f);
+        glRotatef(-10.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.29f, 0.27f, 0.15f);
         glPopMatrix();
 
         glPushMatrix();
-        glTranslatef(0.29f, -0.12f, 0.545f);
-        glRotatef(-13.0f, 0.0f, 0.0f, 1.0f);
-        drawEllipsoid(0.31f, 0.135f, 0.075f);
+        glTranslatef(0.23f, -0.23f, 0.30f);
+        glRotatef(-65.0f, 1.0f, 0.0f, 0.0f);
+        glRotatef(15.0f, 0.0f, 0.0f, 1.0f);
+        glRotatef(10.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.29f, 0.23f, 0.15f);
         glPopMatrix();
 
-        glPushMatrix();
-        glTranslatef(0.0f, -0.18f, 0.570f);
-        drawEllipsoid(0.22f, 0.120f, 0.070f);
-        glPopMatrix();
 
         glPushMatrix();
         glTranslatef(0.0f, -0.25f, -0.45f);
@@ -114,12 +114,12 @@ namespace {
         glColor3f(0.95f, 0.99f, 1.0f);
 
         glPushMatrix();
-        glTranslatef(-0.21f, -0.50f, 0.48f);
+        glTranslatef(-0.21f, -0.55f, 0.48f);
         drawEllipsoid(0.123f, 0.123f, 0.036f);
         glPopMatrix();
 
         glPushMatrix();
-        glTranslatef(0.21f, -0.50f, 0.48f);
+        glTranslatef(0.21f, -0.55f, 0.48f);
         drawEllipsoid(0.123f, 0.123f, 0.036f);
         glPopMatrix();
     }
@@ -145,7 +145,7 @@ namespace {
         glColor3f(0.937f, 0.761f, 0.353f);
 
         glPushMatrix();
-        glTranslatef(0.32f * side, -1.22f, 0.15f);
+        glTranslatef(0.32f * side, -1.20f, 0.15f);
         glRotatef(15.0f * side, 0.0f, 1.0f, 0.0f);
         glRotatef(-3.0f * side, 0.0f, 0.0f, 1.0f);
         drawEllipsoid(0.12f, 0.10f, 0.24f);
@@ -158,7 +158,7 @@ namespace {
     }
 
     void drawTail() {
-        glColor3f(0.094f, 0.404f, 0.780f);
+        glColor3f(0.141f, 0.443f, 0.835f);
 
         glPushMatrix();
         glTranslatef(-0.10f, -0.48f, -1.10f);
@@ -168,7 +168,7 @@ namespace {
         drawEllipsoid(0.13f, 0.15f, 0.30f);
         glPopMatrix();
 
-        //// 오른쪽 튀어나오는 부분
+
         glPushMatrix();
         glTranslatef(0.10f, -0.48f, -1.10f);
         glRotatef(10.0f, 0.0f, -1.0f, 0.0f);

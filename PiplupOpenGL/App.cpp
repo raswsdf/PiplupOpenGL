@@ -50,11 +50,91 @@ void initGL() {
         std::printf("Warning: bitmap resource IDB_PIPLUP_FACE was not loaded.\n");
     }
 }
+void drawBackground() {
+    glDisable(GL_LIGHTING);
+    glDisable(GL_DEPTH_TEST);
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glOrtho(-1, 1, -1, 1, -1, 1);
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+
+    // ÇÏ´Ã ±×¶óµ¥ÀÌ¼Ç
+    glBegin(GL_QUADS);
+    glColor3f(0.25f, 0.55f, 0.95f);
+    glVertex2f(-1, 1);
+    glVertex2f(1, 1);
+    glColor3f(0.65f, 0.88f, 1.0f);
+    glVertex2f(1, 0.1f);
+    glVertex2f(-1, 0.1f);
+    glEnd();
+
+    // ÁöÆò¼±
+    glBegin(GL_QUADS);
+    glColor3f(0.65f, 0.88f, 1.0f);
+    glVertex2f(-1, 0.1f);
+    glVertex2f(1, 0.1f);
+    glColor3f(0.8f, 0.95f, 0.8f);
+    glVertex2f(1, -0.1f);
+    glVertex2f(-1, -0.1f);
+    glEnd();
+
+    // ¹Ù´Ú ÀÜµð
+    glBegin(GL_QUADS);
+    glColor3f(0.45f, 0.80f, 0.25f);
+    glVertex2f(-1, -0.1f);
+    glVertex2f(1, -0.1f);
+    glColor3f(0.25f, 0.60f, 0.10f);
+    glVertex2f(1, -1);
+    glVertex2f(-1, -1);
+    glEnd();
+
+    // ²É
+    const float PI = 3.14159265f;
+    float flowerX[] = { -0.8f, -0.5f, -0.2f, 0.1f, 0.4f, 0.7f };
+    float flowerY[] = { -0.3f, -0.5f, -0.2f, -0.6f, -0.3f, -0.5f };
+
+    for (int f = 0; f < 6; f++) {
+        // ²ÉÀÙ (ºÐÈ«)
+        glColor3f(1.0f, 0.6f, 0.8f);
+        for (int p = 0; p < 6; p++) {
+            float angle = p * 60.0f * PI / 180.0f;
+            float px = flowerX[f] + 0.03f * cos(angle);
+            float py = flowerY[f] + 0.03f * sin(angle);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(px, py);
+            for (int i = 0; i <= 8; i++) {
+                float a = i * 2.0f * PI / 8;
+                glVertex2f(px + 0.02f * cos(a), py + 0.02f * sin(a));
+            }
+            glEnd();
+        }
+        // ²É Áß½É (³ë¶û)
+        glColor3f(1.0f, 0.95f, 0.2f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(flowerX[f], flowerY[f]);
+        for (int i = 0; i <= 12; i++) {
+            float a = i * 2.0f * PI / 12;
+            glVertex2f(flowerX[f] + 0.025f * cos(a), flowerY[f] + 0.025f * sin(a));
+        }
+        glEnd();
+    }
+
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+    glPopMatrix();
+
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_LIGHTING);
+}
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
     glMatrixMode(GL_MODELVIEW);
+    drawBackground();
     glLoadIdentity();
 
     gluLookAt(
