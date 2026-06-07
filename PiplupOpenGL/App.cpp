@@ -45,7 +45,7 @@ void initGL() {
 
     glClearColor(0.96f, 0.98f, 1.0f, 1.0f);
 
-    g_faceTexture = loadTextureFromBitmapResource(IDB_PIPLUP_FACE);
+    g_faceTexture = loadTextureFromBitmapResource(IDB_PIPLUP_HEAD);
     if (g_faceTexture == 0) {
         std::printf("Warning: bitmap resource IDB_PIPLUP_FACE was not loaded.\n");
     }
