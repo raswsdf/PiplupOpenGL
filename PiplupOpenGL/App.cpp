@@ -10,32 +10,32 @@
 #include <cstdio>
 
 namespace {
-float g_rotateX = 10.0f;
-float g_rotateY = -18.0f;
-float g_cameraDistance = 7.2f;
+    float g_rotateX = 10.0f;
+    float g_rotateY = -18.0f;
+    float g_cameraDistance = 7.2f;
 
-bool g_isDragging = false;
-int g_lastMouseX = 0;
-int g_lastMouseY = 0;
+    bool g_isDragging = false;
+    int g_lastMouseX = 0;
+    int g_lastMouseY = 0;
 
-GLuint g_faceTexture = 0;
+    GLuint g_faceTexture = 0;
 
-void setupLighting() {
-    glEnable(GL_LIGHTING);
-    glEnable(GL_LIGHT0);
-    glEnable(GL_COLOR_MATERIAL);
-    glColorMaterial(GL_FRONT, GL_AMBIENT_AND_DIFFUSE);
+    void setupLighting() {
+        glEnable(GL_LIGHTING);
+        glEnable(GL_LIGHT0);
+        glEnable(GL_COLOR_MATERIAL);
+        glColorMaterial(GL_FRONT, GL_AMBIENT_AND_DIFFUSE);
 
-    const GLfloat lightPos[] = { 3.0f, 5.0f, 6.0f, 1.0f };
-    const GLfloat ambient[] = { 0.35f, 0.35f, 0.35f, 1.0f };
-    const GLfloat diffuse[] = { 0.90f, 0.90f, 0.90f, 1.0f };
-    const GLfloat specular[] = { 0.25f, 0.25f, 0.25f, 1.0f };
+        const GLfloat lightPos[] = { 3.0f, 5.0f, 6.0f, 1.0f };
+        const GLfloat ambient[] = { 0.35f, 0.35f, 0.35f, 1.0f };
+        const GLfloat diffuse[] = { 0.90f, 0.90f, 0.90f, 1.0f };
+        const GLfloat specular[] = { 0.25f, 0.25f, 0.25f, 1.0f };
 
-    glLightfv(GL_LIGHT0, GL_POSITION, lightPos);
-    glLightfv(GL_LIGHT0, GL_AMBIENT, ambient);
-    glLightfv(GL_LIGHT0, GL_DIFFUSE, diffuse);
-    glLightfv(GL_LIGHT0, GL_SPECULAR, specular);
-}
+        glLightfv(GL_LIGHT0, GL_POSITION, lightPos);
+        glLightfv(GL_LIGHT0, GL_AMBIENT, ambient);
+        glLightfv(GL_LIGHT0, GL_DIFFUSE, diffuse);
+        glLightfv(GL_LIGHT0, GL_SPECULAR, specular);
+    }
 }
 
 void initGL() {
@@ -47,7 +47,7 @@ void initGL() {
 
     g_faceTexture = loadTextureFromBitmapResource(IDB_PIPLUP_HEAD);
     if (g_faceTexture == 0) {
-        std::printf("Warning: bitmap resource IDB_PIPLUP_FACE was not loaded.\n");
+        std::printf("Warning: bitmap resource IDB_PIPLUP_HEAD was not loaded.\n");
     }
 }
 void drawBackground() {
@@ -61,7 +61,7 @@ void drawBackground() {
     glPushMatrix();
     glLoadIdentity();
 
-    // «œ¥√ ±◊∂Ûµ•¿Ãº«
+    // ÌïòÎäò Í∑∏ÎùºÎç∞Ïù¥ÏÖò
     glBegin(GL_QUADS);
     glColor3f(0.25f, 0.55f, 0.95f);
     glVertex2f(-1, 1);
@@ -71,7 +71,7 @@ void drawBackground() {
     glVertex2f(-1, 0.1f);
     glEnd();
 
-    // ¡ˆ∆Úº±
+    // ÏßÄÌèâÏÑ†
     glBegin(GL_QUADS);
     glColor3f(0.65f, 0.88f, 1.0f);
     glVertex2f(-1, 0.1f);
@@ -81,7 +81,7 @@ void drawBackground() {
     glVertex2f(-1, -0.1f);
     glEnd();
 
-    // πŸ¥⁄ ¿‹µ
+    // Î∞îÎã• ÏûîÎîî
     glBegin(GL_QUADS);
     glColor3f(0.45f, 0.80f, 0.25f);
     glVertex2f(-1, -0.1f);
@@ -91,13 +91,13 @@ void drawBackground() {
     glVertex2f(-1, -1);
     glEnd();
 
-    // ≤…
+    // ÍΩÉ
     const float PI = 3.14159265f;
     float flowerX[] = { -0.8f, -0.5f, -0.2f, 0.1f, 0.4f, 0.7f };
     float flowerY[] = { -0.3f, -0.5f, -0.2f, -0.6f, -0.3f, -0.5f };
 
     for (int f = 0; f < 6; f++) {
-        // ≤…¿Ÿ (∫–»´)
+        // ÍΩÉÏûé (Î∂ÑÌôç)
         glColor3f(1.0f, 0.6f, 0.8f);
         for (int p = 0; p < 6; p++) {
             float angle = p * 60.0f * PI / 180.0f;
@@ -111,7 +111,7 @@ void drawBackground() {
             }
             glEnd();
         }
-        // ≤… ¡ﬂΩ… (≥Î∂˚)
+        // ÍΩÉ Ï§ëÏã¨ (ÎÖ∏Îûë)
         glColor3f(1.0f, 0.95f, 0.2f);
         glBegin(GL_TRIANGLE_FAN);
         glVertex2f(flowerX[f], flowerY[f]);

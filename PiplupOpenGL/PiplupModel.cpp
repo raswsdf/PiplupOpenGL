@@ -43,25 +43,29 @@ namespace {
         glColor3f(0.04f, 0.025f, 0.02f);
 
         glPushMatrix(); // 왼쪽 눈
-        glTranslatef(-0.405f, 0.48f, 0.705f);
-        drawEllipsoid(0.088f, 0.175f, 0.018f);
+        glTranslatef(-0.405f, 0.48f, 0.685f);
+        glRotatef(-30.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.10f, 0.175f, 0.018f);
         glPopMatrix();
 
         glPushMatrix(); // 오른쪽 눈
-        glTranslatef(0.405f, 0.48f, 0.705f);
-        drawEllipsoid(0.088f, 0.175f, 0.018f);
+        glTranslatef(0.405f, 0.48f, 0.685f);
+        glRotatef(30.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.10f, 0.175f, 0.018f);
         glPopMatrix();
 
         glColor3f(1.0f, 1.0f, 1.0f);
 
         glPushMatrix(); // 왼쪽 눈 하이라이트
-        glTranslatef(-0.395f, 0.55f, 0.725f);
-        drawEllipsoid(0.026f, 0.068f, 0.007f);
+        glTranslatef(-0.395f, 0.55f, 0.705f);
+        glRotatef(-30.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.036f, 0.078f, 0.007f);
         glPopMatrix();
 
         glPushMatrix(); // 오른쪽 눈 하이라이트
-        glTranslatef(0.395f, 0.55f, 0.725f);
-        drawEllipsoid(0.026f, 0.068f, 0.007f);
+        glTranslatef(0.395f, 0.55f, 0.705f);
+        glRotatef(30.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.036f, 0.078f, 0.007f);
         glPopMatrix();
     }
 
@@ -70,14 +74,14 @@ namespace {
         glColor3f(0.937f, 0.761f, 0.353f);
 
         glPushMatrix(); // 위부리
-        glTranslatef(0.0f, 0.335f, 0.850f);
-        drawEllipsoid(0.165f, 0.130f, 0.145f);
+        glTranslatef(0.0f, 0.335f, 0.775f);
+        drawEllipsoid(0.175f, 0.140f, 0.145f);
         glPopMatrix();
 
         glColor3f(0.98f, 0.78f, 0.10f);
         glPushMatrix(); // 아래 부리
-        glTranslatef(0.0f, 0.300f, 0.850f);
-        drawEllipsoid(0.160f, 0.105f, 0.135f);
+        glTranslatef(0.0f, 0.300f, 0.775f);
+        drawEllipsoid(0.170f, 0.115f, 0.135f);
         glPopMatrix();
     }
 
@@ -85,20 +89,21 @@ namespace {
         // 망토 
         glColor3f(0.141f, 0.443f, 0.835f);
 
+        // 앞카라
         glPushMatrix();
-        glTranslatef(-0.23f, -0.23f, 0.30f);
+        glTranslatef(-0.23f, -0.16f, 0.30f);
         glRotatef(-60.0f, 1.0f, 0.0f, 0.0f);
         glRotatef(-15.0f, 0.0f, 0.0f, 1.0f);
         glRotatef(-10.0f, 0.0f, 1.0f, 0.0f);
-        drawEllipsoid(0.29f, 0.27f, 0.15f);
+        drawEllipsoid(0.34f, 0.4f, 0.15f);
         glPopMatrix();
 
         glPushMatrix();
-        glTranslatef(0.23f, -0.23f, 0.30f);
+        glTranslatef(0.23f, -0.16f, 0.30f);
         glRotatef(-65.0f, 1.0f, 0.0f, 0.0f);
         glRotatef(15.0f, 0.0f, 0.0f, 1.0f);
         glRotatef(10.0f, 0.0f, 1.0f, 0.0f);
-        drawEllipsoid(0.29f, 0.23f, 0.15f);
+        drawEllipsoid(0.34f, 0.4f, 0.15f);
         glPopMatrix();
 
 
@@ -114,13 +119,16 @@ namespace {
         glColor3f(0.95f, 0.99f, 1.0f);
 
         glPushMatrix();
-        glTranslatef(-0.21f, -0.55f, 0.48f);
-        drawEllipsoid(0.123f, 0.123f, 0.036f);
+        glTranslatef(-0.21f, -0.55f, 0.46f);
+        glRotatef(-23.0f, 0.0f, 1.0f, 0.0f);
+        // 정면에서 기울었으니 x축 값 조금 더 +
+        drawEllipsoid(0.128f, 0.123f, 0.036f);
         glPopMatrix();
 
         glPushMatrix();
-        glTranslatef(0.21f, -0.55f, 0.48f);
-        drawEllipsoid(0.123f, 0.123f, 0.036f);
+        glTranslatef(0.21f, -0.55f, 0.46f);
+        glRotatef(23.0f, 0.0f, 1.0f, 0.0f);
+        drawEllipsoid(0.128f, 0.123f, 0.036f);
         glPopMatrix();
     }
 
@@ -130,7 +138,7 @@ namespace {
         glPushMatrix();
         glTranslatef(0.58f * side, -0.42f, -0.05f);
         glRotatef(40.0f * side, 0.0f, 0.0f, 1.0f);
-        glRotatef(1.0f * side, 0.0f, 0.0f, 0.0f);
+//        glRotatef(1.0f * side, 0.0f, 0.0f, 0.0f);
 
         drawEllipsoid(0.12f, 0.48f, 0.28f);
         glPopMatrix();
@@ -145,10 +153,10 @@ namespace {
         glColor3f(0.937f, 0.761f, 0.353f);
 
         glPushMatrix();
-        glTranslatef(0.32f * side, -1.20f, 0.15f);
+        glTranslatef(0.32f * side, -1.16f, 0.15f);
         glRotatef(15.0f * side, 0.0f, 1.0f, 0.0f);
         glRotatef(-3.0f * side, 0.0f, 0.0f, 1.0f);
-        drawEllipsoid(0.12f, 0.10f, 0.24f);
+        drawEllipsoid(0.128f, 0.1f, 0.26f);
         glPopMatrix();
     }
 

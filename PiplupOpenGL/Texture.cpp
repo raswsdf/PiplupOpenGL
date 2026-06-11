@@ -57,7 +57,7 @@ GLuint loadTextureFromBitmapResource(int resourceId) {
             const int srcIndex = srcY * sourceStride + x * bytesPerPixel;
             const int dstIndex = (y * width + x) * 3;
 
-            // ¾çÂÊ ³¡ 5ÇÈ¼¿ ÆÄ¶õ»öÀ¸·Î µ¤±â
+            // ì–‘ìª½ ë 20í”½ì…€ íŒŒë€ìƒ‰ìœ¼ë¡œ ë®ê¸°
             if (x < 20 || x >= width - 20) {
                 rgb[dstIndex + 0] = 36;   // R
                 rgb[dstIndex + 1] = 113;  // G

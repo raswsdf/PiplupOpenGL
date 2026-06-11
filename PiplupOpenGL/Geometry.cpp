@@ -64,9 +64,3 @@ void drawTexturedEllipsoid(float rx, float ry, float rz, GLuint textureId, int s
     glDisable(GL_TEXTURE_2D);
 }
 
-void drawBox(float sx, float sy, float sz) {
-    glPushMatrix();
-    glScalef(sx, sy, sz);
-    glutSolidCube(1.0);
-    glPopMatrix();
-}
