@@ -91,26 +91,26 @@ namespace {
 
         // 앞카라
         glPushMatrix();
-        glTranslatef(-0.23f, -0.16f, 0.30f);
+        glTranslatef(-0.23f, -0.17f, 0.24f);
         glRotatef(-60.0f, 1.0f, 0.0f, 0.0f);
         glRotatef(-15.0f, 0.0f, 0.0f, 1.0f);
         glRotatef(-10.0f, 0.0f, 1.0f, 0.0f);
-        drawEllipsoid(0.34f, 0.4f, 0.15f);
+        drawEllipsoid(0.38f, 0.46f, 0.17f);
         glPopMatrix();
 
         glPushMatrix();
-        glTranslatef(0.23f, -0.16f, 0.30f);
+        glTranslatef(0.23f, -0.17f, 0.24f);
         glRotatef(-65.0f, 1.0f, 0.0f, 0.0f);
         glRotatef(15.0f, 0.0f, 0.0f, 1.0f);
         glRotatef(10.0f, 0.0f, 1.0f, 0.0f);
-        drawEllipsoid(0.34f, 0.4f, 0.15f);
+        drawEllipsoid(0.38f, 0.46f, 0.17f);
         glPopMatrix();
 
 
         glPushMatrix();
-        glTranslatef(0.0f, -0.25f, -0.45f);
+        glTranslatef(0.0f, -0.3f, -0.45f);
         glRotatef(55.0f, 1.0f, 0.0f, 0.0f);
-        drawEllipsoid(0.60f, 0.80f, 0.25f);
+        drawEllipsoid(0.62f, 0.80f, 0.24f);
         glPopMatrix();
 
     }
