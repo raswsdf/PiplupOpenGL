@@ -18,9 +18,9 @@
     <ResourceCompile Include="PiplupOpenGL.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="piplup_head_wrap.bmp" />
+    <None Include="..\README.md" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\README.md" />
+    <Image Include="piplup_head_wrap.bmp" />
   </ItemGroup>
 </Project>

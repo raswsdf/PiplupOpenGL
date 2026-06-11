@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+#include <cstdlib>
 #include <cstdio>
 #include <vector>
 
@@ -46,28 +47,31 @@ GLuint loadTextureFromBitmapResource(int resourceId) {
         return 0;
     }
 
-    const int sourceStride = ((width * bytesPerPixel + 3) / 4) * 4;
+    const int sourceStride = std::abs(bitmap.bmWidthBytes);
     auto* source = static_cast<unsigned char*>(bitmap.bmBits);
-    std::vector<unsigned char> rgb(width * height * 3);
+
+    // BMP 왼쪽 끝에 남아 있는 검은 띠(세로줄) 텍스처에서 제외
+    // 구의 u=0/u=1 seam에서 BMP 좌우 끝이 만남
+    // -> 검은색이 남아 있는 왼쪽 영역을 아예 읽지 않게 함
+    const int cropLeft = 20;
+    const int cropRight = 0;
+
+    const int textureWidth = width - cropLeft - cropRight;
+    std::vector<unsigned char> rgb(textureWidth * height * 3);
 
     for (int y = 0; y < height; ++y) {
         const int srcY = height - 1 - y;
 
-        for (int x = 0; x < width; ++x) {
-            const int srcIndex = srcY * sourceStride + x * bytesPerPixel;
-            const int dstIndex = (y * width + x) * 3;
+        for (int x = 0; x < textureWidth; ++x) {
+            const int srcX = x + cropLeft;
 
-            // 양쪽 끝 20픽셀 파란색으로 덮기
-            if (x < 20 || x >= width - 20) {
-                rgb[dstIndex + 0] = 36;   // R
-                rgb[dstIndex + 1] = 113;  // G
-                rgb[dstIndex + 2] = 213;  // B
-            }
-            else {
-                rgb[dstIndex + 0] = source[srcIndex + 2];
-                rgb[dstIndex + 1] = source[srcIndex + 1];
-                rgb[dstIndex + 2] = source[srcIndex + 0];
-            }
+            const int srcIndex = srcY * sourceStride + srcX * bytesPerPixel;
+            const int dstIndex = (y * textureWidth + x) * 3;
+
+            // BMP는 BGR 순서로 저장되므로 OpenGL용 RGB 순서로 복사
+            rgb[dstIndex + 0] = source[srcIndex + 2]; // R
+            rgb[dstIndex + 1] = source[srcIndex + 1]; // G
+            rgb[dstIndex + 2] = source[srcIndex + 0]; // B
         }
     }
 
@@ -77,14 +81,17 @@ GLuint loadTextureFromBitmapResource(int resourceId) {
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+   
+    // rgb 배열은 padding 없이 촘촘하게 저장 -> 1바이트 정렬로 읽게
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
     glTexImage2D(
         GL_TEXTURE_2D,
         0,
         GL_RGB,
-        width,
+        textureWidth,
         height,
         0,
         GL_RGB,
